@@ -76,14 +76,28 @@ public class Incidente {
     }
 
     // Métodos adicionales
+
     public int calcularRetrasoTotal() {
         return retrasoEstimadoMin + (categoria != null ? categoria.getFactorRetrasoMin() : 0);
     }
+
+    public String resumen() {
+        return "Incidente " + id + " (" + categoria.getNombre() + ") - Retraso: " + calcularRetrasoTotal() + " min";
+    }
+
 
     public String mostrarInformacion() {
         return "Incidente [ID=" + id + ", Descripción=" + descripcion +
                 ", FechaHora=" + fechaHora + ", Retraso=" + calcularRetrasoTotal() + " min" +
                 ", ReportadoPor=" + reportadoPor +
                 ", Categoría=" + (categoria != null ? categoria.getNombre() : "N/A") + "]";
+    }
+    public Date getFecha() {
+        return fechaHora;
+    }
+
+
+    public String getRetrasoMinutos() {
+        return String.valueOf(calcularRetrasoTotal());
     }
 }

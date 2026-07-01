@@ -1,5 +1,7 @@
 package reportesEstadisticas;
 
+import gestionIncidentes.Incidente;
+
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -12,6 +14,9 @@ public class Reporte {
     private String contenido;
     private HistorialViajes historial;
     private List<Indicador> indicadores;
+
+    private Date fechaInicio;
+    private Date fechaFin;
 
     // Constructor vacío
     public Reporte() {
@@ -79,6 +84,23 @@ public class Reporte {
         indicadores.add(indicador);
     }
 
+    private List<Incidente> incidentes;
+
+    public Reporte(String id, String tipoReporte, Date fechaInicio, Date fechaFin, List<Incidente> incidentes) {
+        this.id = id;
+        this.tipoReporte = tipoReporte;
+        this.fechaGeneracion = new Date();
+        this.contenido = "Incidentes registrados en el período";
+        this.historial = null; // opcional si no usas viajes
+        this.indicadores = new ArrayList<>();
+        this.incidentes = incidentes;
+    }
+
+    public List<Incidente> getIncidentes() {
+        return incidentes;
+    }
+
+
     public String generarResumen() {
         return "Reporte [ID=" + id + ", Tipo=" + tipoReporte +
                 ", Fecha=" + fechaGeneracion +
@@ -91,4 +113,17 @@ public class Reporte {
                 ", Fecha=" + fechaGeneracion +
                 ", Contenido=" + contenido + "]";
     }
+
+    public String getTipo() {
+        return tipoReporte;
+    }
+
+    public Date getFechaInicio() {
+        return historial != null ? historial.getFechaInicio() : null;
+    }
+
+    public Date getFechaFin() {
+        return historial != null ? historial.getFechaFin() : null;
+    }
+
 }

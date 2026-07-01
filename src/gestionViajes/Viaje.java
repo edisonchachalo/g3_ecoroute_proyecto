@@ -92,6 +92,15 @@ public class Viaje {
         tiempoEstimadoRealMin += incidente.getRetrasoEstimadoMin();
     }
 
+    public int getRetrasoTotal() {
+        int total = 0;
+        for (Incidente inc : incidentes) {
+            total += inc.calcularRetrasoTotal();
+        }
+        return total;
+    }
+
+
     public String mostrarInformacion() {
         return "Viaje [ID=" + id + ", Estado=" + estado + ", HoraSalida=" + horaSalida +
                 ", Ruta=" + (ruta != null ? ruta.getOrigen() + " -> " + ruta.getDestino() : "N/A") +
